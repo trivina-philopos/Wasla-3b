@@ -1,0 +1,28 @@
+-- قراءة عامة
+create policy "public_read_images" on storage.objects
+for select using (
+  bucket_id in ('avatars','post-images','portfolio-assets')
+);
+
+-- رفع: مسجل + جوه فولدر الـ id بتاعه
+create policy "users_insert_own_folder" on storage.objects
+for insert to authenticated with check (
+  bucket_id in ('avatars','post-images','portfolio-assets')
+  and (storage.foldername(name))[1] = auth.uid()::text
+);
+
+-- تعديل
+create policy "users_update_own_folder" on storage.objects
+for update to authenticated using (
+  bucket_id in ('avatars','post-images','portfolio-assets')
+  and (storage.foldername(name))[1] = auth.uid()::text
+) with check (
+  (storage.foldername(name))[1] = auth.uid()::text
+);
+
+-- مسح
+create policy "users_delete_own_folder" on storage.objects
+for delete to authenticated using (
+  bucket_id in ('avatars','post-images','portfolio-assets')
+  and (storage.foldername(name))[1] = auth.uid()::text
+);

@@ -1,0 +1,59 @@
+erDiagram
+  AUTH_USERS ||--|| PROFILES : "has one"
+  PROFILES ||--o{ POSTS : writes
+  PROFILES ||--o{ CONVERSATIONS : "user_one"
+  PROFILES ||--o{ CONVERSATIONS : "user_two"
+  CONVERSATIONS ||--o{ MESSAGES : contains
+  PROFILES ||--o{ MESSAGES : sends
+  POSTS ||--o{ COMMENTS : has
+  PROFILES ||--o{ COMMENTS : writes
+  POSTS ||--o{ LIKES : receives
+  PROFILES ||--o{ LIKES : gives
+  AUTH_USERS {
+    uuid id PK
+  }
+  PROFILES {
+    uuid id PK
+    text full_name
+    text user_type
+    text governorate
+    text city
+    text university
+    text faculty
+    text phone
+    text startup_name
+    bool is_open_to_work
+  }
+  POSTS {
+    uuid id PK
+    uuid author_id FK
+    text category
+    text_array tags
+  }
+  COMMENTS {
+    uuid id PK
+    uuid post_id FK
+    uuid author_id FK
+    text content
+  }
+  LIKES {
+    uuid post_id PK
+    uuid user_id PK
+  }
+  CONVERSATIONS {
+    uuid id PK
+    uuid user_one FK
+    uuid user_two FK
+  }
+  MESSAGES {
+    uuid id PK
+    uuid conversation_id FK
+    uuid sender_id FK
+    text content
+  }
+  ECOSYSTEM_DIRECTORY {
+    uuid id PK
+    text name
+    text type
+    text website
+  }
